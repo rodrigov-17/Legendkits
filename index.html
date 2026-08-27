@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGEND KITS | Catálogo Oficial de Jerseys</title>
+  <style>
+    :root {
+      --bg-main: #121212;
+      --bg-card: #1e1e1e;
+      --border-color: #2a2a2a;
+      --accent: #25d366; /* Verde WhatsApp */
+      --accent-hover: #1da851;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --promo-bg: #e11d48;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; }
+
+    /* Barra de Promoción */
+    .promo-banner { background-color: var(--promo-bg); color: white; text-align: center; padding: 10px; font-size: 0.9rem; font-weight: bold; letter-spacing: 0.5px; }
+
+    /* Header y Botón de Administración */
+    header { background: var(--bg-card); padding: 20px; text-align: center; border-bottom: 1px solid var(--border-color); position: relative; }
+    header h1 { font-size: 2rem; letter-spacing: 2px; }
+    
+    .admin-toggle-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #2a2a2a;
+      color: white;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .admin-toggle-btn:hover { background: #3a3a3a; }
+
+    /* Panel para agregar nuevas camisetas (Solo visible en Modo Edición) */
+    .admin-panel {
+      display: none;
+      background: #182418;
+      border-bottom: 1px solid var(--accent);
+      padding: 15px 20px;
+    }
+    .admin-panel-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .admin-panel h4 { color: var(--accent); width: 100%; font-size: 0.9rem; margin-bottom: 5px; }
+    .admin-input { padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: #111; color: white; font-size: 0.85rem; flex: 1; min-width: 150px; }
+    .admin-btn-add { background: var(--accent); color: black; font-weight: bold; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .admin-btn-add:hover { background: var(--accent-hover); color: white; }
+
+    /* Sección Sobre la Tienda */
+    .store-about { padding: 40px 20px; border-bottom: 1px solid var(--border-color); }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .store-about-header { text-align: center; margin-bottom: 30px; }
+    .store-about-header h2 { font-size: 1.6rem; color: #fff; margin-bottom: 8px; }
+    .store-about-header p { color: var(--text-muted); }
+    .store-about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .about-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: center; }
+    .about-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .about-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .about-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Filtros y Catálogo */
+    .catalog-section { padding: 40px 20px; }
+    .filters { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+    .filter-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 18px; border-radius: 20px; cursor: pointer; transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--text-main); color: var(--bg-main); font-weight: bold; }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    
+    /* Carrusel de Fotos */
+    .img-container { position: relative; background: #181818; height: 280px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .product-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+    
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.6); color: white; border: none; padding: 8px 12px; cursor: pointer; font-size: 1rem; border-radius: 4px; z-index: 5;
+    }
+    .carousel-btn.prev { left: 5px; }
+    .carousel-btn.next { right: 5px; }
+    .carousel-btn:hover { background: rgba(0,0,0,0.9); }
+
+    /* Botón de subir fotos (solo visible en modo edición) */
+    .admin-upload-box {
+      display: none;
+      padding: 8px;
+      background: #151515;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .upload-label { color: var(--accent); font-size: 0.8rem; cursor: pointer; font-weight: bold; }
+    .file-input { display: none; }
+
+    .product-info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .category-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; font-weight: bold; margin-bottom: 4px; }
+    .product-title { font-size: 1.1rem; margin-bottom: 5px; }
+    .product-price { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; }
+    
+    .btn-buy { background: var(--accent); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; }
+    .btn-buy:hover { background: var(--accent-hover); }
+
+    .admin-card-controls {
+      display: none;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .btn-edit-item { background: #333; color: white; border: 1px solid #555; padding: 6px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; flex: 1; }
+    .btn-del-item { background: #5c1d1d; color: white; border: none; padding: 6px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; flex: 1; }
+
+    /* Modal de Personalización */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 20px; z-index: 100; }
+    .modal-content { background: var(--bg-card); border-radius: 12px; width: 100%; max-width: 500px; padding: 25px; position: relative; max-height: 90vh; overflow-y: auto; }
+    .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 0.9rem; margin-bottom: 5px; color: var(--text-muted); }
+    .form-group select, .form-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-main); color: white; }
+    .price-summary { font-size: 1.3rem; font-weight: bold; margin: 20px 0; text-align: right; }
+
+    /* Sección de Referencias */
+    .reviews-section { padding: 40px 20px; border-top: 1px solid var(--border-color); background: #161616; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+    .review-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; }
+    .review-author { font-weight: bold; margin-top: 10px; color: var(--accent); font-size: 0.9rem; }
+    .review-text { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Preguntas Frecuentes */
+    .faq-section { padding: 40px 20px; border-top: 1px solid var(--border-color); }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 15px; border-radius: 6px; margin-bottom: 10px; }
+    .faq-item h4 { margin-bottom: 5px; }
+    .faq-item p { font-size: 0.9rem; color: var(--text-muted); }
+
+    footer { text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border-color); }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Promoción -->
+  <div class="promo-banner">
+    🔥 ¡ENVÍO GRATIS EN TU SEGUNDO JERSEY O EN PEDIDOS DE MAYOREO! 🔥
+  </div>
+
+  <!-- Encabezado con Botón de Edición -->
+  <header>
+    <h1>LEGEND KITS</h1>
+    <button class="admin-toggle-btn" id="toggleEditBtn" onclick="toggleModoEdicion()">✏️ Modo Edición</button>
+  </header>
+
+  <!-- Panel de Edición para agregar nuevas prendas (Se despliega solo al presionar Modo Edición) -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-panel-container">
+      <h4>⚙️ Panel de Administrador: Agregar nueva playera</h4>
+      <input type="text" id="newTitle" class="admin-input" placeholder="Nombre (Ej. Barcelona Local 24/25)">
+      <input type="number" id="newPrice" class="admin-input" placeholder="Precio ($ MXN)" style="max-width: 140px;">
+      <select id="newCategory" class="admin-input">
+        <option value="Temporada">Temporada</option>
+        <option value="Europeas">Europeas</option>
+        <option value="Selección Mexicana">Selección Mexicana</option>
+        <option value="Retro / Clásicos">Retro / Clásicos</option>
+      </select>
+      <button class="admin-btn-add" onclick="agregarNuevoJersey()">➕ Guardar Playera</button>
+    </div>
+  </div>
+
+  <!-- Descripción de la Tienda -->
+  <section class="store-about">
+    <div class="container">
+      <div class="store-about-header">
+        <h2>Sobre LEGEND KITS</h2>
+        <p>Tu catálogo digital de jerseys de fútbol para pedidos rápidos y personalizados por WhatsApp.</p>
+      </div>
+
+      <div class="store-about-grid">
+        <div class="about-card">
+          <div class="about-icon">👕</div>
+          <h3>Catálogo Organizado</h3>
+          <p>Filtra fácilmente por colección: De Temporada, Ligas Europeas, Selección Mexicana y Retro / Clásicos.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">⚙️</div>
+          <h3>Personalización Total</h3>
+          <p>Elige entre versión Fan o Jugador, agrega parches oficiales y personaliza con tu nombre y número favorito.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">📐</div>
+          <h3>Guía de Tallas y Precios</h3>
+          <p>Consulta las medidas exactas en centímetros y observa cómo se actualiza el costo total en tiempo real.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">📲</div>
+          <h3>Pedido Directo a WhatsApp</h3>
+          <p>Genera un resumen detallado con tus selecciones y con un solo clic envíalo listo para confirmación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo y Filtros -->
+  <section class="catalog-section container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrarCategoria('Todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('Temporada', this)">Temporada</button>
+      <button class="filter-btn" onclick="filtrarCategoria('Europeas', this)">Europeas</button>
+      <button class="filter-btn" onclick="filtrarCategoria('Selección Mexicana', this)">Selección Mexicana</button>
+      <button class="filter-btn" onclick="filtrarCategoria('Retro / Clásicos', this)">Retro / Clásicos</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Sección de Referencias -->
+  <section class="reviews-section">
+    <div class="container">
+      <h3 style="text-align: center; margin-bottom: 10px;">Lo que dicen nuestros clientes</h3>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Referencias reales de entregas exitosas</p>
+      
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="review-text">"La calidad de la tela y los escudos está increíble, pedí versión jugador y llegó súper rápido."</p>
+          <p class="review-author">— Carlos M. (Guadalajara)</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">"Todo excelente con el pedido y el estampado quedó perfecto. 100% recomendados."</p>
+          <p class="review-author">— Alejandro R. (Monterrey)</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">"Excelente atención por WhatsApp y la entrega personal sin ningún problema. Volveré a pedir."</p>
+          <p class="review-author">— Daniel G. (CDMX)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section container">
+    <h3 style="margin-bottom: 20px;">Preguntas Frecuentes</h3>
+    <div class="faq-item">
+      <h4>¿Cuál es la diferencia entre versión Fan y Jugador?</h4>
+      <p>La versión Fan tiene un corte más holgado y escudos bordados. La versión Jugador es pegada al cuerpo con escudos termosellados de material ligero.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Cómo funcionan los envíos y entregas?</h4>
+      <p>Realizamos envíos a todo el país y coordinamos entregas personales/puntos medios al enviar tu pedido por WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- Modal de Pedido -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Personalizar Jersey</h2>
+      <br>
+      
+      <div class="form-group">
+        <label>Versión:</label>
+        <select id="versionSelect" onchange="updateTotal()">
+          <option value="Fan" data-extra="0">Fan (Corte Normal)</option>
+          <option value="Jugador" data-extra="150">Jugador (+ $150 MXN)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Talla:</label>
+        <select id="sizeSelect">
+          <option value="S">S (Chica: 50x70 cm)</option>
+          <option value="M">M (Mediana: 53x72 cm)</option>
+          <option value="L">L (Grande: 56x74 cm)</option>
+          <option value="XL">XL (Extra Grande: 60x76 cm)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Parches Oficiales:</label>
+        <select id="patchSelect" onchange="updateTotal()">
+          <option value="Sin parches" data-extra="0">Sin parches</option>
+          <option value="Champions League" data-extra="80">Champions League (+ $80 MXN)</option>
+          <option value="Liga Local" data-extra="50">Parches de Liga (+ $50 MXN)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Estampado Personalizado (Nombre y Número):</label>
+        <input type="text" id="customPrint" placeholder="Ej. VINICIUS #7 (Opcional)">
+      </div>
+
+      <div class="form-group">
+        <label>Método de Pago:</label>
+        <select id="paymentSelect">
+          <option value="Transferencia SPEI">Transferencia SPEI</option>
+          <option value="Depósito OXXO">Depósito OXXO</option>
+          <option value="Tarjeta Crédito/Débito">Tarjeta Crédito/Débito</option>
+          <option value="Pago contra entrega">Pago contra entrega</option>
+        </select>
+      </div>
+
+      <div class="price-summary">
+        Total: $<span id="totalPrice">0</span> MXN
+      </div>
+
+      <button class="btn-buy" style="background: var(--accent);" onclick="sendToWhatsApp()">Pedir por WhatsApp 📲</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>LEGEND KITS &copy; 2026. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Lógica JavaScript -->
+  <script>
+    let productos = JSON.parse(localStorage.getItem('legendKitsProductos')) || [
+      { id: 1, title: "Real Madrid Local 24/25", price: 850, category: "Europeas", fotos: [], indiceFoto: 0 },
+      { id: 2, title: "México Local 2024", price: 850, category: "Selección Mexicana", fotos: [], indiceFoto: 0 }
+    ];
+
+    let categoriaActual = 'Todos';
+    let basePrice = 0;
+    let currentProductId = null;
+    let modoEdicion = false;
+
+    function toggleModoEdicion() {
+      modoEdicion = !modoEdicion;
+      const btn = document.getElementById('toggleEditBtn');
+      const panel = document.getElementById('adminPanel');
+
+      if (modoEdicion) {
+        btn.innerText = "🔒 Cerrar Modo Edición";
+        btn.style.background = "var(--promo-bg)";
+        panel.style.display = "block";
+      } else {
+        btn.innerText = "✏️ Modo Edición";
+        btn.style.background = "#2a2a2a";
+        panel.style.display = "none";
+      }
+      renderizarProductos();
+    }
+
+    function renderizarProductos() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      const filtrados = productos.filter(p => categoriaActual === 'Todos' || p.category === categoriaActual);
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center; padding: 40px;">No hay jerseys en esta categoría todavía.</p>`;
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const tieneFotos = p.fotos && p.fotos.length > 0;
+        const imagenActual = tieneFotos ? p.fotos[p.indiceFoto] : '';
+        
+        let tarjetaHtml = `
+          <div class="product-card">
+            <div class="img-container">
+              <img src="${imagenActual}" alt="${p.title}" class="product-img" style="${tieneFotos ? 'display:block;' : 'display:none;'}">
+              <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; ${tieneFotos ? 'display:none;' : 'display:block;'}">Sin fotos cargadas</div>
+              
+              <button class="carousel-btn prev" onclick="cambiarFoto(${p.id}, -1)" style="${tieneFotos && p.fotos.length > 1 ? 'display:block;' : 'display:none;'}">&#10094;</button>
+              <button class="carousel-btn next" onclick="cambiarFoto(${p.id}, 1)" style="${tieneFotos && p.fotos.length > 1 ? 'display:block;' : 'display:none;'}">&#10095;</button>
+            </div>
+
+            <div class="admin-upload-box" style="${modoEdicion ? 'display:block;' : 'display:none;'}">
+              <label class="upload-label" for="file_${p.id}">📁 Subir / Añadir Fotos</label>
+              <input type="file" id="file_${p.id}" class="file-input" accept="image/*" multiple onchange="subirFotos(event, ${p.id})">
+            </div>
+
+            <div class="product-info">
+              <div>
+                <div class="category-tag">${p.category}</div>
+                <h3 class="product-title">${p.title}</h3>
+                <div class="product-price">$${p.price} MXN</div>
+              </div>
+              <div>
+                <button class="btn-buy" onclick="openModal(${p.id})">Personalizar y Pedir</button>
+                <div class="admin-card-controls" style="${modoEdicion ? 'display:flex;' : 'display:none;'}">
+                  <button class="btn-edit-item" onclick="editarJersey(${p.id})">✏️ Editar</button>
+                  <button class="btn-del-item" onclick="eliminarProducto(${p.id})">🗑️ Borrar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += tarjetaHtml;
+      });
+    }
+
+    function filtrarCategoria(cat, btn) {
+      categoriaActual = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderizarProductos();
+    }
+
+    function agregarNuevoJersey() {
+      const title = document.getElementById('newTitle').value.trim();
+      const price = parseInt(document.getElementById('newPrice').value);
+      const category = document.getElementById('newCategory').value;
+
+      if (!title || isNaN(price)) {
+        alert("Por favor completa el nombre y el precio del jersey.");
+        return;
+      }
+
+      const nuevoId = productos.length > 0 ? Math.max(...productos.map(p => p.id)) + 1 : 1;
+      productos.push({ id: nuevoId, title, price, category, fotos: [], indiceFoto: 0 });
+
+      guardarYActualizar();
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newPrice').value = '';
+    }
+
+    function editarJersey(id) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto) return;
+
+      const nuevoNombre = prompt("Nuevo nombre del jersey:", producto.title);
+      if (nuevoNombre === null) return;
+
+      const nuevoPrecioStr = prompt("Nuevo precio ($ MXN):", producto.price);
+      if (nuevoPrecioStr === null) return;
+
+      const nuevoPrecio = parseInt(nuevoPrecioStr);
+      if (nuevoNombre.trim() === "" || isNaN(nuevoPrecio)) {
+        alert("Datos incorrectos. No se guardó la edición.");
+        return;
+      }
+
+      producto.title = nuevoNombre.trim();
+      producto.price = nuevoPrecio;
+      guardarYActualizar();
+    }
+
+    function subirFotos(event, id) {
+      const archivos = event.target.files;
+      const producto = productos.find(p => p.id === id);
+      if (archivos && producto) {
+        for (let i = 0; i < archivos.length; i++) {
+          const lector = new FileReader();
+          lector.onload = function(e) {
+            producto.fotos.push(e.target.result);
+            guardarYActualizar();
+          }
+          lector.readAsDataURL(archivos[i]);
+        }
+      }
+    }
+
+    function cambiarFoto(id, direccion) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto || producto.fotos.length === 0) return;
+
+      producto.indiceFoto += direccion;
+      if (producto.indiceFoto < 0) {
+        producto.indiceFoto = producto.fotos.length - 1;
+      } else if (producto.indiceFoto >= producto.fotos.length) {
+        producto.indiceFoto = 0;
+      }
+      renderizarProductos();
+    }
+
+    function eliminarProducto(id) {
+      if (confirm("¿Borrar este jersey del catálogo?")) {
+        productos = productos.filter(p => p.id !== id);
+        guardarYActualizar();
+      }
+    }
+
+    function guardarYActualizar() {
+      localStorage.setItem('legendKitsProductos', JSON.stringify(productos));
+      renderizarProductos();
+    }
+
+    function openModal(id) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto) return;
+
+      currentProductId = id;
+      basePrice = producto.price;
+      document.getElementById('modalTitle').innerText = producto.title;
+      document.getElementById('orderModal').style.display = 'flex';
+      updateTotal();
+    }
+
+    function closeModal() {
+      document.getElementById('orderModal').style.display = 'none';
+    }
+
+    function updateTotal() {
+      const versionExtra = parseInt(document.getElementById('versionSelect').selectedOptions[0].getAttribute('data-extra'));
+      const patchExtra = parseInt(document.getElementById('patchSelect').selectedOptions[0].getAttribute('data-extra'));
+      const total = basePrice + versionExtra + patchExtra;
+      document.getElementById('totalPrice').innerText = total;
+    }
+
+    function sendToWhatsApp() {
+      const phone = "5213313440121";
+      const producto = productos.find(p => p.id === currentProductId);
+      const version = document.getElementById('versionSelect').value;
+      const size = document.getElementById('sizeSelect').value;
+      const patch = document.getElementById('patchSelect').value;
+      const print = document.getElementById('customPrint').value || 'Sin estampado';
+      const payment = document.getElementById('paymentSelect').value;
+      const total = document.getElementById('totalPrice').innerText;
+
+      const message = `*¡Hola LEGEND KITS! Quisiera realizar el siguiente pedido:*\n\n` +
+        `*Producto:* ${producto ? producto.title : 'Jersey'}\n` +
+        `*Versión:* ${version}\n` +
+        `*Talla:* ${size}\n` +
+        `*Parches:* ${patch}\n` +
+        `*Estampado:* ${print}\n` +
+        `*Método de Pago:* ${payment}\n\n` +
+        `*Total a pagar:* $${total} MXN\n\n` +
+        `Quedo atento para confirmar mi pedido y datos de envío.`;
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    window.onload = function() {
+      renderizarProductos();
+    };
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
       --bg-main: #0c0f17;
       --bg-card: #161b26;
       --border-color: #263042;
-      --accent: #00ff87; /* Verde vibrante tipo cancha / Premier League */
+      --accent: #00ff87;
       --accent-hover: #00cc6a;
       --gold: #f59e0b;
       --text-main: #ffffff;
@@ -57,11 +57,11 @@
     .filter-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 9px 20px; border-radius: 20px; cursor: pointer; transition: 0.2s; font-weight: 500; font-size: 0.9rem; }
     .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #0c0f17; font-weight: 700; border-color: var(--accent); }
     
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
     .product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
     .product-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
     
-    .img-container { position: relative; background: #0f131a; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .img-container { position: relative; background: #0f131a; height: 280px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .product-img { width: 100%; height: 100%; object-fit: contain; padding: 15px; transition: transform 0.3s; }
     .product-card:hover .product-img { transform: scale(1.05); }
     
@@ -73,7 +73,17 @@
     .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .category-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
     .product-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
-    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 20px; }
+    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 15px; }
+
+    .customization-box { background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 0.85rem; }
+    .custom-group { margin-bottom: 10px; }
+    .custom-group:last-child { margin-bottom: 0; }
+    .custom-group label { display: block; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; font-size: 0.8rem; }
+    .custom-group select, .custom-group input { width: 100%; padding: 7px 10px; background: var(--bg-main); border: 1px solid var(--border-color); color: white; border-radius: 6px; font-size: 0.85rem; }
+    .custom-group select:focus, .custom-group input:focus { outline: none; border-color: var(--accent); }
+    
+    .card-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 700; font-size: 1rem; border-top: 1px dashed var(--border-color); padding-top: 10px; }
+    .card-total span:last-child { color: var(--accent); font-size: 1.15rem; }
     
     .btn-buy { background: var(--accent); color: #0c0f17; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,255,135,0.2); }
     .btn-buy:hover { background: var(--accent-hover); transform: scale(1.02); }
@@ -83,7 +93,6 @@
     .btn-edit-item { background: #3b82f6; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; flex: 1; }
     .btn-delete-item { background: #ef4444; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; flex: 1; }
 
-    /* Paneles de Administrador Mejorados */
     #adminPanel { display: none; background: #111520; border: 2px dashed var(--accent); padding: 25px; border-radius: 12px; margin-bottom: 35px; box-shadow: 0 0 20px rgba(0,255,135,0.1); }
     .admin-section-divider { border-top: 1px solid var(--border-color); margin: 25px 0 20px 0; padding-top: 20px; }
     
@@ -96,7 +105,6 @@
     .drop-zone { border: 2px dashed var(--border-color); padding: 20px; text-align: center; border-radius: 8px; background: rgba(0,0,0,0.2); cursor: pointer; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; transition: 0.2s; }
     .drop-zone:hover { border-color: var(--accent); color: #fff; background: rgba(0,255,135,0.02); }
 
-    /* Sección de Galería de Referencias / Entregas */
     .references-section { padding: 50px 20px; border-top: 1px solid var(--border-color); background: #111520; }
     .references-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 25px; }
     .ref-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; padding: 15px; }
@@ -114,14 +122,6 @@
     .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 10px; margin-bottom: 12px; }
     .faq-item h4 { font-family: 'Outfit', sans-serif; margin-bottom: 6px; font-size: 1.05rem; }
     .faq-item p { font-size: 0.9rem; color: var(--text-muted); }
-
-    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; padding: 20px; z-index: 100; }
-    .modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 500px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-    .close-modal { position: absolute; top: 20px; right: 25px; font-size: 1.8rem; cursor: pointer; color: var(--text-muted); transition: 0.2s; }
-    .close-modal:hover { color: #fff; }
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-muted); font-weight: 500; }
-    .price-summary { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: 25px 0; text-align: right; background: rgba(0,255,135,0.05); padding: 12px; border-radius: 8px; border: 1px dashed rgba(0,255,135,0.2); }
 
     footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); background: #0a0d14; }
   </style>
@@ -183,14 +183,13 @@
 
   <section class="catalog-section container">
     
-    <!-- Panel Administrador Único (Jerseys y Galería de Referencias) -->
     <div id="adminPanel">
       <h3 id="adminFormTitle" style="margin-bottom: 15px; color: var(--accent);">Agregar Nuevo Jersey al Catálogo</h3>
       <input type="hidden" id="editIndexId" value="">
       
       <div class="form-row">
         <div class="form-group"><input type="text" id="inputTitulo" placeholder="Equipo / Título (Ej. Real Madrid Local)"></div>
-        <div class="form-group"><input type="number" id="inputPrecio" placeholder="Precio (Ej. 850)"></div>
+        <div class="form-group"><input type="number" id="inputPrecio" placeholder="Precio Base (Ej. 850)"></div>
         <div class="form-group">
           <select id="inputLiga">
             <option value="Premier League">Premier League</option>
@@ -218,10 +217,9 @@
       <button class="btn-admin" id="btnGuardarJersey" onclick="guardarJersey()">+ Agregar Jersey</button>
       <button class="btn-admin" style="background: #475569; margin-left: 10px;" onclick="cancelarEdicion()">Cerrar Panel</button>
 
-      <!-- SECCIÓN EXTRA DENTRO DEL ADMIN PARA SUBIR REFERENCIAS -->
       <div class="admin-section-divider">
         <h3 style="margin-bottom: 10px; color: var(--accent);">📸 Subir Foto de Referencia / Entrega Real</h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Agrega fotos de clientes satisfechos o entregas hechas para mostrarlas en la sección de referencias de la página.</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Agrega fotos de clientes satisfechos o entregas hechas para mostrarlas en la galería.</p>
         
         <div class="form-row">
           <div class="form-group"><input type="text" id="inputRefTitulo" placeholder="Descripción (Ej. Entrega a domicilio - GDL)"></div>
@@ -264,7 +262,6 @@
     <div class="product-grid" id="productGrid"></div>
   </section>
 
-  <!-- NUEVA SECCIÓN DE GALERÍA DE REFERENCIAS -->
   <section class="references-section">
     <div class="container">
       <h3 style="text-align: center; margin-bottom: 5px; font-family: 'Outfit', sans-serif; font-size: 1.8rem;">Galería de Referencias y Entregas</h3>
@@ -309,70 +306,15 @@
     </div>
   </section>
 
-  <div class="modal" id="orderModal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal()">&times;</span>
-      <h2 id="modalTitle" style="font-family: 'Outfit', sans-serif; margin-bottom: 15px;">Personalizar Jersey</h2>
-      <div class="form-group">
-        <label>Versión:</label>
-        <select id="versionSelect" onchange="updateTotal()">
-          <option value="Fan" data-extra="0">Fan (Corte Normal)</option>
-          <option value="Jugador" data-extra="150">Jugador Pro (+ $150 MXN)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Talla:</label>
-        <select id="sizeSelect">
-          <option value="S">S (Chica)</option>
-          <option value="M">M (Mediana)</option>
-          <option value="L">L (Grande)</option>
-          <option value="XL">XL (Extra Grande)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Parches Oficiales:</label>
-        <select id="patchSelect" onchange="updateTotal()">
-          <option value="Sin parches" data-extra="0">Sin parches</option>
-          <option value="Champions League" data-extra="80">Champions League (+ $80 MXN)</option>
-          <option value="Liga Local" data-extra="50">Parches de Liga (+ $50 MXN)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Estampado Personalizado (Nombre y Número):</label>
-        <input type="text" id="customPrint" placeholder="Ej. Bellingham #5 (Opcional)">
-      </div>
-      <div class="form-group">
-        <label>Método de Pago:</label>
-        <select id="paymentSelect">
-          <option value="Transferencia SPEI">Transferencia SPEI</option>
-          <option value="Depósito OXXO">Depósito OXXO</option>
-          <option value="Tarjeta Crédito/Débito">Tarjeta Crédito/Débito</option>
-          <option value="Pago contra entrega">Pago contra entrega</option>
-        </select>
-      </div>
-      <div class="price-summary">Total: $<span id="totalPrice">0</span> MXN</div>
-      <button class="btn-buy" onclick="sendToWhatsApp()">Pedir por WhatsApp 📲</button>
-    </div>
-  </div>
-
   <footer>
     <p>legend kits &copy; 2026. Todos los derechos reservados. Indumentaria Oficial de Fútbol.</p>
   </footer>
 
   <script>
-    let productos = JSON.parse(localStorage.getItem('legend_kits_productos')) || [
-      { id: 1, title: "Real Madrid Local", price: 850, liga: "LaLiga", fotos: ["https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=500"], indiceFoto: 0 },
-      { id: 2, title: "Manchester City Local", price: 850, liga: "Premier League", fotos: ["https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500"], indiceFoto: 0 },
-      { id: 3, title: "América Local", price: 850, liga: "Liga MX", fotos: ["https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"], indiceFoto: 0 }
-    ];
-
-    let referencias = JSON.parse(localStorage.getItem('legend_kits_referencias')) || [
-      { id: 101, title: "Entrega exitosa - CDMX", liga: "Entregas Exitosas", fotos: ["https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=500"], indiceFoto: 0 }
-    ];
+    let productos = JSON.parse(localStorage.getItem('legend_kits_productos')) || [];
+    let referencias = JSON.parse(localStorage.getItem('legend_kits_referencias')) || [];
 
     let ligaActual = 'Todos';
-    let basePrice = 0;
-    let currentProductId = null;
     let imagenesTemporales = [];
     let imagenesTemporalesRef = [];
 
@@ -391,6 +333,8 @@
     function cancelarEdicion() {
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('cuerpoPagina').classList.remove('modo-activo');
+      document.getElementById('adminFormTitle').innerText = 'Agregar Nuevo Jersey al Catálogo';
+      document.getElementById('btnGuardarJersey').innerText = '+ Agregar Jersey';
       limpiarFormularios();
       renderizarTodo();
     }
@@ -457,7 +401,7 @@
       const editId = document.getElementById('editIndexId').value;
 
       if (!title || !price) {
-        alert("Ingresa título y precio para el jersey.");
+        alert("Ingresa título y precio base para el jersey.");
         return;
       }
 
@@ -470,6 +414,9 @@
           if (imagenesTemporales.length > 0) producto.fotos = [...producto.fotos, ...imagenesTemporales];
         }
         alert("¡Jersey actualizado!");
+        guardarYRecargar();
+        cancelarEdicion();
+        return;
       } else {
         if (imagenesTemporales.length === 0) {
           alert("Sube al menos una foto.");
@@ -560,7 +507,7 @@
         const imagenActual = tieneFotos ? p.fotos[p.indiceFoto] : '';
         
         grid.innerHTML += `
-          <div class="product-card">
+          <div class="product-card" id="card-${p.id}">
             <div class="img-container">
               <img src="${imagenActual}" alt="${p.title}" class="product-img" style="${tieneFotos ? 'display:block;' : 'display:none;'}">
               <button class="carousel-btn prev" onclick="cambiarFoto(${p.id}, -1, 'producto')" style="${tieneFotos && p.fotos.length > 1 ? 'display:flex;' : 'display:none;'}">&#10094;</button>
@@ -570,10 +517,45 @@
               <div>
                 <div class="category-tag">${p.liga}</div>
                 <h3 class="product-title">${p.title}</h3>
-                <div class="product-price">$${p.price} MXN</div>
+                
+                <div class="customization-box">
+                  <div class="custom-group">
+                    <label>Versión:</label>
+                    <select id="ver-${p.id}" onchange="calcularTotalCard(${p.id}, ${p.price})">
+                      <option value="Fan" data-extra="0">Fan (Corte Normal)</option>
+                      <option value="Jugador" data-extra="150">Jugador Pro (+ $150)</option>
+                    </select>
+                  </div>
+                  <div class="custom-group">
+                    <label>Talla:</label>
+                    <select id="talla-${p.id}">
+                      <option value="S">S (Chica)</option>
+                      <option value="M">M (Mediana)</option>
+                      <option value="L">L (Grande)</option>
+                      <option value="XL">XL (Extra Grande)</option>
+                    </select>
+                  </div>
+                  <div class="custom-group">
+                    <label>Parches:</label>
+                    <select id="parche-${p.id}" onchange="calcularTotalCard(${p.id}, ${p.price})">
+                      <option value="Sin parches" data-extra="0">Sin parches</option>
+                      <option value="Champions League" data-extra="80">Champions (+ $80)</option>
+                      <option value="Liga Local" data-extra="50">Parches Liga (+ $50)</option>
+                    </select>
+                  </div>
+                  <div class="custom-group" style="margin-top: 6px;">
+                    <label>Estampado (Opcional):</label>
+                    <input type="text" id="print-${p.id}" placeholder="Ej. Bellingham #5">
+                  </div>
+                </div>
               </div>
+
               <div>
-                <button class="btn-buy" onclick="openModal(${p.id})">Personalizar y Pedir</button>
+                <div class="card-total">
+                  <span>Total:</span>
+                  <span id="price-display-${p.id}">$${p.price} MXN</span>
+                </div>
+                <button class="btn-buy" onclick="sendToWhatsAppCard(${p.id})">Pedir por WhatsApp 📲</button>
                 <div class="admin-actions">
                   <button class="btn-edit-item" onclick="prepararEdicion(${p.id})">✏️ Editar</button>
                   <button class="btn-delete-item" onclick="eliminarProducto(${p.id})">🗑️ Borrar</button>
@@ -617,6 +599,17 @@
       });
     }
 
+    function calcularTotalCard(id, precioBase) {
+      const verSelect = document.getElementById(`ver-${id}`);
+      const parcheSelect = document.getElementById(`parche-${id}`);
+      
+      const extraVer = parseInt(verSelect.selectedOptions[0].getAttribute('data-extra'));
+      const extraParche = parseInt(parcheSelect.selectedOptions[0].getAttribute('data-extra'));
+      
+      const total = precioBase + extraVer + extraParche;
+      document.getElementById(`price-display-${id}`).innerText = `$${total} MXN`;
+    }
+
     function cambiarFoto(id, direccion, tipo) {
       let lista = (tipo === 'producto') ? productos : referencias;
       const item = lista.find(i => i.id === id);
@@ -649,46 +642,25 @@
       renderizarProductos();
     }
 
-    function openModal(id) {
+    function sendToWhatsAppCard(id) {
+      const phone = "5213313440121";
       const producto = productos.find(p => p.id === id);
       if (!producto) return;
-      currentProductId = id;
-      basePrice = producto.price;
-      document.getElementById('modalTitle').innerText = producto.title;
-      document.getElementById('orderModal').style.display = 'flex';
-      updateTotal();
-    }
 
-    function closeModal() {
-      document.getElementById('orderModal').style.display = 'none';
-    }
-
-    function updateTotal() {
-      const versionExtra = parseInt(document.getElementById('versionSelect').selectedOptions[0].getAttribute('data-extra'));
-      const patchExtra = parseInt(document.getElementById('patchSelect').selectedOptions[0].getAttribute('data-extra'));
-      const total = basePrice + versionExtra + patchExtra;
-      document.getElementById('totalPrice').innerText = total;
-    }
-
-    function sendToWhatsApp() {
-      const phone = "5213313440121";
-      const producto = productos.find(p => p.id === currentProductId);
-      const version = document.getElementById('versionSelect').value;
-      const size = document.getElementById('sizeSelect').value;
-      const patch = document.getElementById('patchSelect').value;
-      const print = document.getElementById('customPrint').value || 'Sin estampado';
-      const payment = document.getElementById('paymentSelect').value;
-      const total = document.getElementById('totalPrice').innerText;
+      const version = document.getElementById(`ver-${id}`).value;
+      const talla = document.getElementById(`talla-${id}`).value;
+      const parche = document.getElementById(`parche-${id}`).value;
+      const estampado = document.getElementById(`print-${id}`).value.trim() || 'Sin estampado';
+      const totalText = document.getElementById(`price-display-${id}`).innerText;
 
       const message = `*¡Hola Legend Kits! Quisiera realizar el siguiente pedido:*\n\n` +
-        `*Liga/Torneo:* ${producto ? producto.liga : 'N/A'}\n` +
-        `*Producto:* ${producto ? producto.title : 'Jersey'}\n` +
+        `*Liga/Torneo:* ${producto.liga}\n` +
+        `*Producto:* ${producto.title}\n` +
         `*Versión:* ${version}\n` +
-        `*Talla:* ${size}\n` +
-        `*Parches:* ${patch}\n` +
-        `*Estampado:* ${print}\n` +
-        `*Método de Pago:* ${payment}\n\n` +
-        `*Total a pagar:* $${total} MXN\n\n` +
+        `*Talla:* ${talla}\n` +
+        `*Parches:* ${parche}\n` +
+        `*Estampado:* ${estampado}\n\n` +
+        `*Total a pagar:* ${totalText}\n\n` +
         `Quedo atento para confirmar mi pedido y coordinar el envío.`;
 
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');

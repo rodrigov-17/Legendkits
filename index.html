@@ -64,7 +64,7 @@
     .img-container { position: relative; background: #0f131a; height: 280px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .product-img { width: 100%; height: 100%; object-fit: contain; padding: 15px; transition: transform 0.3s; }
     .product-card:hover .product-img { transform: scale(1.05); }
-    
+
     .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; border-radius: 50%; z-index: 5; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
     .carousel-btn:hover { background: var(--accent); color: #0c0f17; }
     .carousel-btn.prev { left: 10px; }
@@ -73,7 +73,6 @@
     .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .category-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
     .product-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
-    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 15px; }
 
     .customization-box { background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 0.85rem; }
     .custom-group { margin-bottom: 10px; }
@@ -93,17 +92,23 @@
     .btn-edit-item { background: #3b82f6; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; flex: 1; }
     .btn-delete-item { background: #ef4444; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; flex: 1; }
 
+    /* Panel Administrador & Gestor de Fotos */
     #adminPanel { display: none; background: #111520; border: 2px dashed var(--accent); padding: 25px; border-radius: 12px; margin-bottom: 35px; box-shadow: 0 0 20px rgba(0,255,135,0.1); }
-    .admin-section-divider { border-top: 1px solid var(--border-color); margin: 25px 0 20px 0; padding-top: 20px; }
-    
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-main); color: white; font-size: 0.95rem; }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    
+    /* Contenedor de miniaturas para ordenar fotos */
+    .admin-preview-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; margin-bottom: 15px; }
+    .admin-thumb-box { position: relative; width: 70px; height: 70px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .admin-thumb-box img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .thumb-actions { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.8); display: flex; justify-content: space-around; padding: 2px; }
+    .thumb-btn { background: none; border: none; color: white; font-size: 0.75rem; cursor: pointer; padding: 1px 4px; }
+    .thumb-btn:hover { color: var(--accent); }
+    .thumb-delete { color: #ef4444 !important; }
+
     .btn-admin { background: #3b82f6; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; transition: 0.2s; }
     .btn-admin:hover { background: #2563eb; }
-
-    .drop-zone { border: 2px dashed var(--border-color); padding: 20px; text-align: center; border-radius: 8px; background: rgba(0,0,0,0.2); cursor: pointer; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; transition: 0.2s; }
-    .drop-zone:hover { border-color: var(--accent); color: #fff; background: rgba(0,255,135,0.02); }
 
     .references-section { padding: 50px 20px; border-top: 1px solid var(--border-color); background: #111520; }
     .references-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 25px; }
@@ -183,6 +188,7 @@
 
   <section class="catalog-section container">
     
+    <!-- Panel Administrador con Visor y Ordenador de Fotos -->
     <div id="adminPanel">
       <h3 id="adminFormTitle" style="margin-bottom: 15px; color: var(--accent);">Agregar Nuevo Jersey al Catálogo</h3>
       <input type="hidden" id="editIndexId" value="">
@@ -205,45 +211,19 @@
         </div>
       </div>
 
-      <div class="form-group">
-        <label>📸 Sube o arrastra tus fotos del jersey:</label>
-        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
-          📂 Haz clic aquí para seleccionar imágenes
-          <input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="cargarImagenes(this, 'jersey')">
-        </div>
-        <div id="previewContainer" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;"></div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label style="display: block; color: var(--text-muted); margin-bottom: 5px; font-size: 0.85rem;">Selecciona o añade más fotos (se irán agregando a la lista):</label>
+        <input type="file" id="inputFileImgs" accept="image/*" multiple style="padding: 9px; cursor: pointer;" onchange="procesarNuevasImagenes(this)">
       </div>
 
-      <button class="btn-admin" id="btnGuardarJersey" onclick="guardarJersey()">+ Agregar Jersey</button>
+      <!-- Vista previa y organizador manual de fotos en el admin -->
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">Orden actual de las fotos (La primera es la foto de portada principal):</div>
+      <div class="admin-preview-container" id="adminPreviewContainer">
+        <span style="color: var(--text-muted); font-size: 0.85rem; align-self: center;">No hay imágenes cargadas aún.</span>
+      </div>
+
+      <button class="btn-admin" id="btnGuardarJersey" onclick="guardarJersey()">+ Guardar Jersey en Catálogo</button>
       <button class="btn-admin" style="background: #475569; margin-left: 10px;" onclick="cancelarEdicion()">Cerrar Panel</button>
-
-      <div class="admin-section-divider">
-        <h3 style="margin-bottom: 10px; color: var(--accent);">📸 Subir Foto de Referencia / Entrega Real</h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Agrega fotos de clientes satisfechos o entregas hechas para mostrarlas en la galería.</p>
-        
-        <div class="form-row">
-          <div class="form-group"><input type="text" id="inputRefTitulo" placeholder="Descripción (Ej. Entrega a domicilio - GDL)"></div>
-          <div class="form-group">
-            <select id="inputRefLiga">
-              <option value="Entregas Exitosas">Entregas Exitosas</option>
-              <option value="Premier League">Premier League</option>
-              <option value="LaLiga">LaLiga</option>
-              <option value="Champions League">Champions League</option>
-              <option value="Liga MX">Liga MX</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <div class="drop-zone" onclick="document.getElementById('fileInputRef').click()">
-            📂 Seleccionar foto(s) de la entrega o cliente
-            <input type="file" id="fileInputRef" multiple accept="image/*" style="display:none" onchange="cargarImagenes(this, 'ref')">
-          </div>
-          <div id="previewContainerRef" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;"></div>
-        </div>
-
-        <button class="btn-admin" style="background: #10b981;" onclick="guardarReferencia()">+ Publicar Referencia</button>
-      </div>
     </div>
 
     <div class="filters" id="filterButtonsContainer">
@@ -312,11 +292,8 @@
 
   <script>
     let productos = JSON.parse(localStorage.getItem('legend_kits_productos')) || [];
-    let referencias = JSON.parse(localStorage.getItem('legend_kits_referencias')) || [];
-
     let ligaActual = 'Todos';
-    let imagenesTemporales = [];
-    let imagenesTemporalesRef = [];
+    let fotosTemporalAdmin = []; // Almacena temporalmente las fotos del producto que se está creando/editando
 
     function pedirPassword() {
       let pass = prompt("Contraseña de administrador:");
@@ -334,7 +311,7 @@
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('cuerpoPagina').classList.remove('modo-activo');
       document.getElementById('adminFormTitle').innerText = 'Agregar Nuevo Jersey al Catálogo';
-      document.getElementById('btnGuardarJersey').innerText = '+ Agregar Jersey';
+      document.getElementById('btnGuardarJersey').innerText = '+ Guardar Jersey en Catálogo';
       limpiarFormularios();
       renderizarTodo();
     }
@@ -342,56 +319,86 @@
     function limpiarFormularios() {
       document.getElementById('inputTitulo').value = '';
       document.getElementById('inputPrecio').value = '';
+      document.getElementById('inputFileImgs').value = '';
       document.getElementById('editIndexId').value = '';
-      document.getElementById('inputRefTitulo').value = '';
-      imagenesTemporales = [];
-      imagenesTemporalesRef = [];
-      document.getElementById('previewContainer').innerHTML = '';
-      document.getElementById('previewContainerRef').innerHTML = '';
+      fotosTemporalAdmin = [];
+      actualizarPreviewAdmin();
     }
 
-    function cargarImagenes(input, tipo) {
-      if (input.files && input.files.length > 0) {
-        for (let file of input.files) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            if (tipo === 'jersey') {
-              imagenesTemporales.push(e.target.result);
-              actualizarPreview('jersey');
+    function comprimirImagenFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            const maxDim = 600;
+            
+            if (width > height) {
+              if (width > maxDim) { height *= maxDim / width; width = maxDim; }
             } else {
-              imagenesTemporalesRef.push(e.target.result);
-              actualizarPreview('ref');
+              if (height > maxDim) { width *= maxDim / height; height = maxDim; }
             }
-          }
-          reader.readAsDataURL(file);
+            
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function procesarNuevasImagenes(input) {
+      if (input.files && input.files.length > 0) {
+        for (let i = 0; i < input.files.length; i++) {
+          let base64Optimizada = await comprimirImagenFile(input.files[i]);
+          fotosTemporalAdmin.push(base64Optimizada);
         }
+        input.value = ''; // Limpiar el input para permitir subir más si se desea
+        actualizarPreviewAdmin();
       }
     }
 
-    function actualizarPreview(tipo) {
-      if (tipo === 'jersey') {
-        const container = document.getElementById('previewContainer');
-        container.innerHTML = '';
-        imagenesTemporales.forEach((img, idx) => {
-          container.innerHTML += `<div style="position:relative"><img src="${img}" style="width:55px;height:55px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color);"><span onclick="quitarFotoTemp(${idx}, 'jersey')" style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:50%;width:18px;height:18px;font-size:11px;text-align:center;cursor:pointer;font-weight:bold;">&times;</span></div>`;
-        });
-      } else {
-        const container = document.getElementById('previewContainerRef');
-        container.innerHTML = '';
-        imagenesTemporalesRef.forEach((img, idx) => {
-          container.innerHTML += `<div style="position:relative"><img src="${img}" style="width:55px;height:55px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color);"><span onclick="quitarFotoTemp(${idx}, 'ref')" style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:50%;width:18px;height:18px;font-size:11px;text-align:center;cursor:pointer;font-weight:bold;">&times;</span></div>`;
-        });
+    function actualizarPreviewAdmin() {
+      const container = document.getElementById('adminPreviewContainer');
+      if (fotosTemporalAdmin.length === 0) {
+        container.innerHTML = `<span style="color: var(--text-muted); font-size: 0.85rem; align-self: center;">No hay imágenes cargadas aún.</span>`;
+        return;
       }
+
+      container.innerHTML = '';
+      fotosTemporalAdmin.forEach((foto, idx) => {
+        container.innerHTML += `
+          <div class="admin-thumb-box">
+            <img src="${foto}" alt="Miniatura">
+            <div class="thumb-actions">
+              ${idx > 0 ? `<button class="thumb-btn" onclick="moverFotoAdmin(${idx}, -1)" title="Mover izquierda">◀</button>` : '<span></span>'}
+              <button class="thumb-btn thumb-delete" onclick="eliminarFotoAdmin(${idx})" title="Eliminar foto">✕</button>
+              ${idx < fotosTemporalAdmin.length - 1 ? `<button class="thumb-btn" onclick="moverFotoAdmin(${idx}, 1)" title="Mover derecha">▶</button>` : '<span></span>'}
+            </div>
+          </div>
+        `;
+      });
     }
 
-    function quitarFotoTemp(idx, tipo) {
-      if (tipo === 'jersey') {
-        imagenesTemporales.splice(idx, 1);
-        actualizarPreview('jersey');
-      } else {
-        imagenesTemporalesRef.splice(idx, 1);
-        actualizarPreview('ref');
-      }
+    function moverFotoAdmin(index, direccion) {
+      const nuevoIndex = index + direccion;
+      if (nuevoIndex < 0 || nuevoIndex >= fotosTemporalAdmin.length) return;
+      const temp = fotosTemporalAdmin[index];
+      fotosTemporalAdmin[index] = fotosTemporalAdmin[nuevoIndex];
+      fotosTemporalAdmin[nuevoIndex] = temp;
+      actualizarPreviewAdmin();
+    }
+
+    function eliminarFotoAdmin(index) {
+      fotosTemporalAdmin.splice(index, 1);
+      actualizarPreviewAdmin();
     }
 
     function guardarJersey() {
@@ -401,7 +408,12 @@
       const editId = document.getElementById('editIndexId').value;
 
       if (!title || !price) {
-        alert("Ingresa título y precio base para el jersey.");
+        alert("Por favor llena el título y el precio del jersey.");
+        return;
+      }
+
+      if (fotosTemporalAdmin.length === 0) {
+        alert("Por favor sube al menos una imagen para el jersey.");
         return;
       }
 
@@ -411,41 +423,37 @@
           producto.title = title;
           producto.price = price;
           producto.liga = liga;
-          if (imagenesTemporales.length > 0) producto.fotos = [...producto.fotos, ...imagenesTemporales];
+          producto.fotos = [...fotosTemporalAdmin];
+          producto.indiceFoto = 0;
         }
-        alert("¡Jersey actualizado!");
-        guardarYRecargar();
-        cancelarEdicion();
-        return;
+        alert("¡Jersey actualizado exitosamente!");
       } else {
-        if (imagenesTemporales.length === 0) {
-          alert("Sube al menos una foto.");
-          return;
-        }
-        productos.push({ id: Date.now(), title, price, liga, fotos: [...imagenesTemporales], indiceFoto: 0 });
-        alert("¡Jersey agregado al catálogo!");
+        productos.push({ 
+          id: Date.now(), 
+          title, 
+          price, 
+          liga, 
+          fotos: [...fotosTemporalAdmin], 
+          indiceFoto: 0 
+        });
+        alert("¡Jersey guardado correctamente con su orden de fotos!");
       }
 
       guardarYRecargar();
       cancelarEdicion();
     }
 
-    function guardarReferencia() {
-      const title = document.getElementById('inputRefTitulo').value.trim() || "Cliente Satisfecho";
-      const liga = document.getElementById('inputRefLiga').value;
-
-      if (imagenesTemporalesRef.length === 0) {
-        alert("Sube al menos una foto de referencia.");
-        return;
+    function cambiarFoto(id, direccion) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto || !producto.fotos || producto.fotos.length <= 1) return;
+      
+      producto.indiceFoto = (producto.indiceFoto || 0) + direccion;
+      if (producto.indiceFoto < 0) {
+        producto.indiceFoto = producto.fotos.length - 1;
+      } else if (producto.indiceFoto >= producto.fotos.length) {
+        producto.indiceFoto = 0;
       }
-
-      referencias.push({ id: Date.now(), title, liga, fotos: [...imagenesTemporalesRef], indiceFoto: 0 });
-      localStorage.setItem('legend_kits_referencias', JSON.stringify(referencias));
-      alert("¡Referencia publicada con éxito en la galería!");
-      imagenesTemporalesRef = [];
-      document.getElementById('previewContainerRef').innerHTML = '';
-      document.getElementById('inputRefTitulo').value = '';
-      renderizarTodo();
+      renderizarProductos();
     }
 
     function prepararEdicion(id) {
@@ -461,35 +469,31 @@
       document.getElementById('inputPrecio').value = producto.price;
       document.getElementById('inputLiga').value = producto.liga;
       document.getElementById('editIndexId').value = producto.id;
+      
+      fotosTemporalAdmin = [...(producto.fotos || [])];
+      actualizarPreviewAdmin();
 
-      imagenesTemporales = [...producto.fotos];
-      actualizarPreview('jersey');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function eliminarProducto(id) {
-      if (confirm("¿Borrar este producto?")) {
+      if (confirm("¿Estás seguro de borrar este producto?")) {
         productos = productos.filter(p => p.id !== id);
         guardarYRecargar();
       }
     }
 
-    function eliminarReferencia(id) {
-      if (confirm("¿Borrar esta referencia de la galería?")) {
-        referencias = referencias.filter(r => r.id !== id);
-        localStorage.setItem('legend_kits_referencias', JSON.stringify(referencias));
-        renderizarTodo();
-      }
-    }
-
     function guardarYRecargar() {
-      localStorage.setItem('legend_kits_productos', JSON.stringify(productos));
+      try {
+        localStorage.setItem('legend_kits_productos', JSON.stringify(productos));
+      } catch (e) {
+        alert("El almacenamiento está lleno.");
+      }
       renderizarTodo();
     }
 
     function renderizarTodo() {
       renderizarProductos();
-      renderizarReferencias();
     }
 
     function renderizarProductos() {
@@ -504,18 +508,20 @@
 
       filtrados.forEach(p => {
         const tieneFotos = p.fotos && p.fotos.length > 0;
-        const imagenActual = tieneFotos ? p.fotos[p.indiceFoto] : '';
+        const indiceActual = p.indiceFoto || 0;
+        const imagenActual = tieneFotos ? p.fotos[indiceActual] : '';
+        const variasFotos = tieneFotos && p.fotos.length > 1;
         
         grid.innerHTML += `
           <div class="product-card" id="card-${p.id}">
             <div class="img-container">
+              ${variasFotos ? `<button class="carousel-btn prev" onclick="cambiarFoto(${p.id}, -1)">&#10094;</button>` : ''}
               <img src="${imagenActual}" alt="${p.title}" class="product-img" style="${tieneFotos ? 'display:block;' : 'display:none;'}">
-              <button class="carousel-btn prev" onclick="cambiarFoto(${p.id}, -1, 'producto')" style="${tieneFotos && p.fotos.length > 1 ? 'display:flex;' : 'display:none;'}">&#10094;</button>
-              <button class="carousel-btn next" onclick="cambiarFoto(${p.id}, 1, 'producto')" style="${tieneFotos && p.fotos.length > 1 ? 'display:flex;' : 'display:none;'}">&#10095;</button>
+              ${variasFotos ? `<button class="carousel-btn next" onclick="cambiarFoto(${p.id}, 1)">&#10095;</button>` : ''}
             </div>
             <div class="product-info">
               <div>
-                <div class="category-tag">${p.liga}</div>
+                <div class="category-tag">${p.liga} ${variasFotos ? `(${indiceActual + 1}/${p.fotos.length})` : ''}</div>
                 <h3 class="product-title">${p.title}</h3>
                 
                 <div class="customization-box">
@@ -567,38 +573,6 @@
       });
     }
 
-    function renderizarReferencias() {
-      const grid = document.getElementById('referencesGrid');
-      grid.innerHTML = '';
-
-      if (referencias.length === 0) {
-        grid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center;">Aún no hay referencias publicadas.</p>`;
-        return;
-      }
-
-      referencias.forEach(r => {
-        const tieneFotos = r.fotos && r.fotos.length > 0;
-        const imagenActual = tieneFotos ? r.fotos[r.indiceFoto] : '';
-
-        grid.innerHTML += `
-          <div class="ref-card">
-            <div class="img-container" style="height: 240px; border-radius: 8px;">
-              <img src="${imagenActual}" alt="${r.title}" class="product-img" style="${tieneFotos ? 'display:block;' : 'display:none;'}">
-              <button class="carousel-btn prev" onclick="cambiarFoto(${r.id}, -1, 'referencia')" style="${tieneFotos && r.fotos.length > 1 ? 'display:flex;' : 'display:none;'}">&#10094;</button>
-              <button class="carousel-btn next" onclick="cambiarFoto(${r.id}, 1, 'referencia')" style="${tieneFotos && r.fotos.length > 1 ? 'display:flex;' : 'display:none;'}">&#10095;</button>
-            </div>
-            <div style="margin-top: 12px;">
-              <span class="ref-tag">${r.liga}</span>
-              <h4 class="ref-title">${r.title}</h4>
-              <div class="admin-actions" style="margin-top: 10px;">
-                <button class="btn-delete-item" onclick="eliminarReferencia(${r.id})" style="width: 100%;">🗑️ Eliminar Referencia</button>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
     function calcularTotalCard(id, precioBase) {
       const verSelect = document.getElementById(`ver-${id}`);
       const parcheSelect = document.getElementById(`parche-${id}`);
@@ -608,16 +582,6 @@
       
       const total = precioBase + extraVer + extraParche;
       document.getElementById(`price-display-${id}`).innerText = `$${total} MXN`;
-    }
-
-    function cambiarFoto(id, direccion, tipo) {
-      let lista = (tipo === 'producto') ? productos : referencias;
-      const item = lista.find(i => i.id === id);
-      if (!item || item.fotos.length === 0) return;
-      item.indiceFoto += direccion;
-      if (item.indiceFoto < 0) item.indiceFoto = item.fotos.length - 1;
-      else if (item.indiceFoto >= item.fotos.length) item.indiceFoto = 0;
-      renderizarTodo();
     }
 
     function filtrarLigaDesdeBadge(liga, elementoBadge) {
